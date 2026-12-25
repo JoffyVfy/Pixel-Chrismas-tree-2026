@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Pixel Xmas 2026 · HD-2D 圣诞玻璃球</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas" aria-label="Pixel Xmas 2026 HD-2D 体素圣诞玻璃球"></canvas>
+
+      <header class="title-block">
+        <div class="edition-tag">PIXEL XMAS · 2026 HD-2D</div>
+        <h1 id="pixel-title" class="pixel-title" aria-label="圣诞快乐">圣诞快乐</h1>
+      </header>
+
+      <div id="hint-pill" class="hint-pill" role="status" aria-live="polite">
+        拖拽旋转 · 滚轮缩放 · 双击或空格摇雪
+      </div>
+
+      <div id="melody-toast" class="melody-toast" aria-live="polite"></div>
+
+      <nav class="controls" aria-label="像素玻璃球控制">
+        <button
+          id="btn-render"
+          class="pixel-btn"
+          type="button"
+          title="切换画质风格：HD-2D 光影 / 复古像素"
+          aria-label="切换画质风格"
+          aria-pressed="false"
+        >
+          <span class="btn-dot"></span>
+          <span id="render-label">HD-2D</span>
+        </button>
+
+        <button
+          id="btn-shake"
+          class="pixel-btn"
+          type="button"
+          title="摇晃起雪 (Space)"
+          aria-label="摇晃起雪"
+        >
+          <span class="btn-icon">❄</span>
+          <span>摇雪</span>
+        </button>
+
+        <button
+          id="btn-sound-mode"
+          class="pixel-btn"
+          type="button"
+          title="切换音色：8-bit 暖音 / 八音盒"
+          aria-label="切换音色"
+          aria-pressed="false"
+        >
+          <span id="sound-label">8-bit</span>
+        </button>
+
+        <button
+          id="btn-music"
+          class="pixel-btn pixel-btn-play"
+          type="button"
+          title="播放 / 停止音乐"
+          aria-label="播放音乐"
+          aria-pressed="false"
+        >
+          <span id="music-icon">▶</span>
+        </button>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

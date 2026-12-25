@@ -1,0 +1,280 @@
+:root {
+  --slate-top: #0b1222;
+  --slate-mid: #0f172a;
+  --slate-low: #171e30;
+  --gold-bright: #facc15;
+  --gold-shadow: #b45309;
+  --emerald-btn: #4ade80;
+  --crimson-btn: #ef4444;
+  --panel-bg: rgba(15, 23, 42, 0.72);
+  --panel-border: rgba(250, 204, 21, 0.34);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 44%, #162038 0%, #0f172a 55%, #080d1a 100%);
+  color: #f8fafc;
+  font-family:
+    "JetBrains Mono", "Cascadia Mono", "Consolas", "Courier New",
+    "PingFang SC", "Microsoft YaHei", monospace;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#scene-canvas:active {
+  cursor: grabbing;
+}
+
+#scene-canvas.is-pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Soft HD-2D optical vignette framing */
+#app::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    transparent 56%,
+    rgba(6, 10, 22, 0.38) 84%,
+    rgba(4, 7, 16, 0.72) 100%
+  );
+  z-index: 2;
+}
+
+.title-block {
+  position: fixed;
+  top: clamp(12px, 2.2vh, 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.edition-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: rgba(250, 204, 21, 0.65);
+  margin-bottom: 4px;
+  text-shadow: 0 1px 0 #090d18;
+}
+
+/* Handcrafted 16x16 crisp pixel-art 「圣诞快乐」 title */
+.pixel-title {
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 0;
+}
+
+.pixel-title-svg {
+  display: block;
+  width: clamp(198px, 24vw, 276px);
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.32));
+}
+
+.hint-pill {
+  position: fixed;
+  bottom: clamp(16px, 2.6vh, 24px);
+  left: clamp(16px, 2.5vw, 26px);
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(241, 245, 249, 0.9);
+  background: rgba(15, 23, 42, 0.9);
+  border: 2px solid rgba(250, 204, 21, 0.36);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hint-pill.is-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.melody-toast {
+  position: fixed;
+  bottom: 72px;
+  right: clamp(16px, 2.5vw, 26px);
+  padding: 6px 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  color: #fde047;
+  background: rgba(15, 23, 42, 0.86);
+  border: 2px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.melody-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.controls {
+  position: fixed;
+  bottom: clamp(16px, 2.6vh, 24px);
+  right: clamp(16px, 2.5vw, 26px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 6;
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f1f5f9;
+  border: 2px solid rgba(226, 232, 240, 0.34);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.65);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.pixel-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.78);
+  border-color: rgba(250, 204, 21, 0.72);
+  color: #fef08a;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.75);
+}
+
+.pixel-btn.is-active {
+  background: rgba(250, 204, 21, 0.22);
+  border-color: #facc15;
+  color: #fef08a;
+}
+
+.btn-dot {
+  width: 7px;
+  height: 7px;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.pixel-btn.is-active .btn-dot {
+  background: #facc15;
+  box-shadow: 0 0 8px #facc15;
+}
+
+.btn-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Iconic square Play/Stop button directly honoring 2025 Pixel Xmas! */
+.pixel-btn-play {
+  width: 42px;
+  height: 38px;
+  padding: 0;
+  background: var(--emerald-btn);
+  color: #0f172a;
+  border: 2px solid #020617;
+  font-size: 15px;
+}
+
+.pixel-btn-play:hover {
+  background: #86efac;
+  color: #020617;
+  border-color: #020617;
+}
+
+.pixel-btn-play.is-playing {
+  background: var(--crimson-btn);
+  color: #ffffff;
+  border-color: #020617;
+}
+
+.pixel-btn-play.is-playing:hover {
+  background: #f87171;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .controls {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 14px;
+    gap: 6px;
+  }
+
+  .pixel-btn {
+    padding: 0 9px;
+    height: 36px;
+    font-size: 11px;
+  }
+
+  .pixel-btn-play {
+    width: 38px;
+  }
+
+  .hint-pill {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 60px;
+    font-size: 10.5px;
+  }
+
+  .hint-pill.is-hidden {
+    transform: translateX(-50%) translateY(6px);
+  }
+
+  .melody-toast {
+    right: 50%;
+    transform: translateX(50%) translateY(6px);
+    bottom: 98px;
+  }
+
+  .melody-toast.is-visible {
+    transform: translateX(50%) translateY(0);
+  }
+}
