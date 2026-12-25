@@ -1,4 +1,4 @@
-# Pixel Xmas 2026 · HD-2D 体素光影圣诞玻璃球
+# Pixel Chrismas tree 2026 · HD-2D 体素光影圣诞玻璃球
 
 > 致敬并全面升维 2025 年 [Pixel Xmas](https://joffyvfy.github.io/Christmas-tree/) —— 用自研逐顶点 AO 烘焙体素引擎打造的 2026 HD-2D 像素圣诞雪景玻璃球。
 
